@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARIS Admin</title>
+<style>
+  :root{
+    --navy:#0a2847; --navy-2:#0d3157; --navy-deep:#071d34;
+    --orange:#e2611a; --orange-soft:#f3894f;
+    --ink:#1b2430; --muted:#6b7686; --line:#e4e9f0; --bg:#f4f6fa; --card:#ffffff;
+    --green:#178a5c; --amber:#c77d14; --red:#c0392b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  .app{display:flex;min-height:100vh}
+  .side{width:236px;background:linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 100%);color:#cdd8e8;flex-shrink:0;padding:0 0 20px}
+  .brand{display:flex;align-items:center;gap:10px;padding:20px 18px 22px}
+  .logo{width:40px;height:40px;background:var(--navy-deep);border:1px solid #24486f;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;letter-spacing:.5px}
+  .brand b{color:#fff;font-size:15px;font-weight:700;line-height:1.1}
+  .brand span{display:block;color:var(--orange);font-size:9px;letter-spacing:2px;font-weight:700;margin-top:2px}
+  .nav{margin-top:6px}
+  .nav a{display:flex;align-items:center;gap:11px;padding:11px 20px;color:#a9b8cd;text-decoration:none;font-size:13.5px;border-left:3px solid transparent;cursor:pointer}
+  .nav a:hover{background:rgba(255,255,255,.05);color:#fff}
+  .nav a.active{background:rgba(226,97,26,.14);color:#fff;border-left-color:var(--orange)}
+  .nav .ic{width:17px;text-align:center;opacity:.9}
+  .nav .sec{font-size:9.5px;letter-spacing:1.5px;color:#5f7290;padding:16px 20px 6px;font-weight:700}
+  .main{flex:1;min-width:0}
+  .top{background:#fff;border-bottom:1px solid var(--line);padding:14px 28px;display:flex;align-items:center;justify-content:space-between}
+  .top h1{font-size:18px;font-weight:700;color:var(--navy)}
+  .top .sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .top .who{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink)}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+  .wrap{padding:24px 28px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .kpi .lbl{font-size:11.5px;color:var(--muted);letter-spacing:.3px;text-transform:uppercase;font-weight:600}
+  .kpi .val{font-size:30px;font-weight:800;color:var(--navy);margin-top:6px;line-height:1}
+  .kpi .delta{font-size:11.5px;margin-top:7px;font-weight:600}
+  .up{color:var(--green)} .dn{color:var(--red)}
+  .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .panel h3{font-size:14px;color:var(--navy);margin-bottom:2px}
+  .panel .ph{font-size:11.5px;color:var(--muted);margin-bottom:16px}
+  .ph-row{display:flex;justify-content:space-between;align-items:flex-start}
+  .chart{width:100%;height:190px}
+  .legend{display:flex;gap:18px;margin-top:10px;font-size:12px;color:var(--muted)}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle}
+  .tri{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .tri:last-child{border-bottom:none}
+  .pill{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap}
+  .p-alta{background:#fdecea;color:var(--red)}
+  .p-media{background:#fdf4e3;color:var(--amber)}
+  .p-baixa{background:#e8f5ef;color:var(--green)}
+  .tri .txt{flex:1;font-size:13px}
+  .tri .txt small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+  .tri .t{font-size:11px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;margin-top:6px}
+  th{text-align:left;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);padding:9px 10px;border-bottom:1px solid var(--line)}
+  td{font-size:13px;padding:11px 10px;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:none}
+  .tag{font-size:11px;padding:2px 8px;border-radius:5px;background:#eef2f8;color:var(--navy);font-weight:600}
+  .tag.sms{background:#e6effb;color:#1a4b8c} .tag.ivr{background:#fdeee4;color:var(--orange)}
+  .st{font-size:11.5px;font-weight:600}
+  .btn{background:var(--orange);color:#fff;border:none;padding:8px 15px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+  .rowbtns{display:flex;gap:8px}
+  .bar-wrap{height:7px;background:#eef2f8;border-radius:6px;overflow:hidden;width:90px;display:inline-block;vertical-align:middle}
+  .bar{height:100%;background:var(--navy)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logo">E4G</div>
+      <div><b>ARIS</b><span>ADMIN PANEL</span></div>
+    </div>
+    <nav class="nav">
+      <a class="active" data-v="dash"><span class="ic">▦</span> Dashboard</a>
+      <div class="sec">OPERATIONS</div>
+      <a data-v="base"><span class="ic">◎</span> Pregnant women</a>
+      <a data-v="msg"><span class="ic">✎</span> Message library</a>
+      <a data-v="auto"><span class="ic">⟳</span> Automation &amp; reminders</a>
+      <a data-v="tri"><span class="ic">☰</span> Triage</a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <div class="top">
+      <div>
+        <h1 id="ttl">Dashboard</h1>
+        <div class="sub" id="sub">Delivery analytics and outcome metrics . Kwara State</div>
+      </div>
+      <div class="who"><span>Amina O.</span><div class="avatar">AO</div></div>
+    </div>
+
+    <div class="wrap">
+
+      <!-- DASHBOARD = Analytics -->
+      <div id="dash">
+        <div class="kpis">
+          <div class="kpi"><div class="lbl">Active enrollees</div><div class="val">842</div><div class="delta up">▲ 64 this month</div></div>
+          <div class="kpi"><div class="lbl">Delivery rate</div><div class="val">96.4%</div><div class="delta up">▲ 1.2 pp</div></div>
+          <div class="kpi"><div class="lbl">IVR completion rate</div><div class="val">71.8%</div><div class="delta dn">▼ 0.6 pp</div></div>
+          <div class="kpi"><div class="lbl">Open triage</div><div class="val">17</div><div class="delta up">3 high priority</div></div>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <h3>Delivery &amp; completion</h3><div class="ph">SMS vs IVR this month</div>
+            <svg class="chart" viewBox="0 0 560 190">
+              <g font-size="11" fill="#6b7686" font-family="sans-serif">
+                <text x="20" y="185">SMS</text><text x="300" y="185">IVR</text>
+              </g>
+              <rect x="20" y="40" width="70" height="130" fill="#0a2847"/>
+              <rect x="105" y="70" width="70" height="100" fill="#7d93b0"/>
+              <rect x="300" y="60" width="70" height="110" fill="#e2611a"/>
+              <rect x="385" y="95" width="70" height="75" fill="#f3aa7d"/>
+              <g font-size="11" fill="#fff" font-family="sans-serif" text-anchor="middle" font-weight="700">
+                <text x="55" y="58">96%</text><text x="140" y="88">88%</text>
+                <text x="335" y="78">89%</text><text x="420" y="113">72%</text>
+              </g>
+            </svg>
+            <div class="legend"><span><span class="dot" style="background:#0a2847"></span>Delivered</span><span><span class="dot" style="background:#7d93b0"></span>Responded</span></div>
+          </div>
+          <div class="panel">
+            <h3>Monthly indicators</h3><div class="ph">Continuous measurement from Phase 3</div>
+            <table>
+              <tr><td>Messages sent</td><td style="text-align:right;font-weight:700">24,180</td></tr>
+              <tr><td>Cost per enrollee</td><td style="text-align:right;font-weight:700">₦ 214</td></tr>
+              <tr><td>Avg IFA adherence</td><td style="text-align:right;font-weight:700">73%</td></tr>
+              <tr><td>ANC attendance</td><td style="text-align:right;font-weight:700">68%</td></tr>
+              <tr><td>Opt out rate</td><td style="text-align:right;font-weight:700">2.1%</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- MESSAGE LIBRARY -->
+      <div id="msg" class="hidden">
+        <div class="panel">
+          <div class="ph-row">
+            <div><h3>Message library</h3><div class="ph">Behavior-informed content by trigger and channel</div></div>
+            <button class="btn">+ New message</button>
+          </div>
+          <table>
+            <tr><th>Title</th><th>Channel</th><th>Trigger</th><th>Language</th><th>Status</th><th></th></tr>
+            <tr><td>Daily IFA reminder</td><td><span class="tag sms">SMS</span></td><td>Daily . 08:00</td><td>Yoruba</td><td><span class="st up">Active</span></td><td class="rowbtns"><button class="btn ghost">Edit</button></td></tr>
+            <tr><td>Husband reinforcement</td><td><span class="tag sms">SMS</span></td><td>Weekly</td><td>Hausa</td><td><span class="st up">Active</span></td><td class="rowbtns"><button class="btn ghost">Edit</button></td></tr>
+            <tr><td>IFA side effects</td><td><span class="tag ivr">IVR</span></td><td>Week 2</td><td>Yoruba</td><td><span class="st up">Active</span></td><td class="rowbtns"><button class="btn ghost">Edit</button></td></tr>
+            <tr><td>ANC visit invite</td><td><span class="tag ivr">IVR</span></td><td>Per appointment</td><td>English</td><td><span class="st" style="color:var(--muted)">Draft</span></td><td class="rowbtns"><button class="btn ghost">Edit</button></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- AUTOMATION -->
+      <div id="auto" class="hidden">
+        <div class="panel">
+          <div class="ph-row"><div><h3>Automation &amp; reminders</h3><div class="ph">Rules that trigger outreach</div></div><button class="btn">+ New rule</button></div>
+          <table>
+            <tr><th>Rule</th><th>Frequency</th><th>Audience</th><th>Next trigger</th><th>Status</th></tr>
+            <tr><td>Daily IFA reminder</td><td>Daily</td><td>All enrollees</td><td>Tomorrow 08:00</td><td><span class="st up">Active</span></td></tr>
+            <tr><td>Weekly husband reinforcement</td><td>Weekly (Mon)</td><td>With husband contact</td><td>Mon 09:00</td><td><span class="st up">Active</span></td></tr>
+            <tr><td>Appointment alert</td><td>48h before</td><td>Scheduled visit</td><td>Ongoing</td><td><span class="st up">Active</span></td></tr>
+            <tr><td>Re-engagement inactive</td><td>Every 10 days</td><td>No response in 10d</td><td>Thu 10:00</td><td><span class="st" style="color:var(--amber)">Paused</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- TRIAGE -->
+      <div id="tri" class="hidden">
+        <div class="panel">
+          <h3>Triage queue</h3><div class="ph">Responses from pregnant women, sorted by priority . 4h SLA for high</div>
+          <div class="tri"><span class="pill p-alta">HIGH</span><div class="txt">"I'm bleeding a little, is this normal?"<small>Enrollee #2213 . 28 wks . via SMS</small></div><span class="t">12 min ago</span><button class="btn">Respond</button></div>
+          <div class="tri"><span class="pill p-media">MEDIUM</span><div class="txt">"The tablet is making me nauseous"<small>Enrollee #1980 . 19 wks . via SMS</small></div><span class="t">40 min ago</span><button class="btn ghost">Respond</button></div>
+          <div class="tri"><span class="pill p-media">MEDIUM</span><div class="txt">"I didn't receive my tablets this month"<small>Enrollee #1755 . 31 wks . via IVR</small></div><span class="t">2 hrs ago</span><button class="btn ghost">Respond</button></div>
+          <div class="tri"><span class="pill p-baixa">LOW</span><div class="txt">"I need to reschedule my appointment"<small>Enrollee #2044 . 22 wks . via SMS</small></div><span class="t">1 hr ago</span><button class="btn ghost">Respond</button></div>
+        </div>
+      </div>
+
+      <!-- PREGNANT WOMEN -->
+      <div id="base" class="hidden">
+        <div class="panel">
+          <div class="ph-row"><div><h3>Enrolled pregnant women</h3><div class="ph">842 active . 9 LGAs</div></div><button class="btn">+ Enroll</button></div>
+          <table>
+            <tr><th>ID</th><th>LGA</th><th>Gest. age</th><th>Preferred channel</th><th>Husband enrolled</th><th>IFA adherence</th></tr>
+            <tr><td>#2213</td><td>Ilorin West</td><td>28 wks</td><td><span class="tag sms">SMS</span></td><td>Yes</td><td><div class="bar-wrap"><div class="bar" style="width:82%"></div></div> 82%</td></tr>
+            <tr><td>#1980</td><td>Offa</td><td>19 wks</td><td><span class="tag ivr">IVR</span></td><td>No</td><td><div class="bar-wrap"><div class="bar" style="width:64%"></div></div> 64%</td></tr>
+            <tr><td>#2044</td><td>Asa</td><td>22 wks</td><td><span class="tag sms">SMS</span></td><td>Yes</td><td><div class="bar-wrap"><div class="bar" style="width:91%"></div></div> 91%</td></tr>
+            <tr><td>#1755</td><td>Moro</td><td>31 wks</td><td><span class="tag ivr">IVR</span></td><td>Yes</td><td><div class="bar-wrap"><div class="bar" style="width:47%"></div></div> 47%</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const titles={dash:["Dashboard","Delivery analytics and outcome metrics . Kwara State"],
+    base:["Pregnant women","Enrolled pregnant women database"],
+    msg:["Message library","Behavior-informed content management"],
+    auto:["Automation & reminders","Outreach trigger rules"],
+    tri:["Triage","Two-way response queue"]};
+  const views=["dash","base","msg","auto","tri"];
+  document.querySelectorAll(".nav a").forEach(a=>{
+    a.addEventListener("click",()=>{
+      document.querySelectorAll(".nav a").forEach(x=>x.classList.remove("active"));
+      a.classList.add("active");
+      const v=a.dataset.v;
+      views.forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==v));
+      document.getElementById("ttl").textContent=titles[v][0];
+      document.getElementById("sub").textContent=titles[v][1];
+    });
+  });
+</script>
+</body>
+</html>
